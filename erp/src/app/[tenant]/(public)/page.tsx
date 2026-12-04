@@ -115,8 +115,8 @@ export default async function HomePage() {
           aria-hidden="true"
         />
         <div className="absolute inset-0 bg-brand-900/10" aria-hidden="true" />
-        <div className="relative mx-auto grid w-full max-w-6xl gap-10 px-4 py-24 sm:px-6 lg:grid-cols-2 lg:items-center lg:py-32">
-          <div>
+        <div className="relative mx-auto w-full max-w-6xl px-4 py-24 sm:px-6 lg:py-32">
+          <div className="max-w-2xl">
             <div className="flex flex-wrap items-center gap-4">
               <SiteLogo
                 height={heroLogoHeight}
@@ -152,10 +152,15 @@ export default async function HomePage() {
               ) : null}
             </div>
           </div>
-          <Reveal delay={100} className="rounded-3xl bg-white p-8 shadow-md ring-1 ring-brand-100">
-            <div className="accent-line mb-4" aria-hidden="true" />
-            <h2 className="text-lg font-semibold text-slate-900">{t('home.whyTitle')}</h2>
-            <ul className="mt-5 space-y-5">
+        </div>
+      </section>
+
+      <section className="border-y border-brand-100 bg-white">
+        <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
+          <div className="accent-line mb-4" aria-hidden="true" />
+          <h2 className="text-lg font-semibold text-slate-900">{t('home.whyTitle')}</h2>
+          <Reveal delay={100}>
+            <ul className="mt-6 grid gap-6 md:grid-cols-3">
               {(
                 [
                   ['home.why1Title', 'home.why1Text'],
