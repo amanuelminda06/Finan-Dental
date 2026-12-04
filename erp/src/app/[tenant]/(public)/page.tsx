@@ -202,7 +202,7 @@ export default async function HomePage() {
         <p className="mt-2 max-w-2xl text-slate-600">{t('home.servicesIntro')}</p>
         {featured.length ? (
           <Reveal delay={40}>
-            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5">
               {featured.map((service) => {
                 const name = locale === 'am' ? (service.nameAm ?? service.nameEn) : service.nameEn;
                 const description =
@@ -218,13 +218,13 @@ export default async function HomePage() {
                           src={imageSrc}
                           alt={name}
                           fill
-                          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                          sizes="(min-width: 1024px) 33vw, 50vw"
                           className="object-cover"
                         />
                       ) : null}
                     </div>
-                    <div className="p-6">
-                      <h3 className="text-lg font-semibold text-slate-900">{name}</h3>
+                    <div className="p-4 sm:p-6">
+                      <h3 className="text-base font-semibold text-slate-900 sm:text-lg">{name}</h3>
                       <p className="mt-2 text-sm text-slate-600 line-clamp-3">{description}</p>
                     </div>
                   </article>
