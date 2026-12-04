@@ -124,5 +124,12 @@ export function brandCssVars(brand: TenantBrandData): Record<string, string> {
     '--finan-brand-accent': brand.colors.accent,
     '--finan-brand-primary-contrast': contrast(brand.colors.primary),
     '--finan-brand-secondary-contrast': contrast(brand.colors.secondary),
+    // Also set the resolved aliases directly so utilities don't depend on
+    // :root var() indirection (more robust across Tailwind/SSR layers).
+    '--brand-primary': brand.colors.primary,
+    '--brand-secondary': brand.colors.secondary,
+    '--brand-accent': brand.colors.accent,
+    '--brand-primary-contrast': contrast(brand.colors.primary),
+    '--brand-secondary-contrast': contrast(brand.colors.secondary),
   };
 }
