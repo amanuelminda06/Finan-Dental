@@ -184,7 +184,12 @@ export default async function SalesPage({ searchParams }: { searchParams: Search
             <label className="label text-xs" htmlFor="status">
               {tc('status')}
             </label>
-            <select className="input-field text-sm" id="status" name="status" defaultValue={filters.status}>
+            <select
+              className="input-field text-sm"
+              id="status"
+              name="status"
+              defaultValue={filters.status}
+            >
               <option value="">{tc('all')}</option>
               {SALE_STATUSES.map((status) => (
                 <option key={status} value={status}>
@@ -223,7 +228,53 @@ export default async function SalesPage({ searchParams }: { searchParams: Search
         </form>
       ) : null}
 
-      <div className="card overflow-x-auto">
+      {/* Phones: stacked receipt cards; the full table is shown from md up. */}
+      <div className="space-y-2 md:hidden">
+        {rows.length === 0 ? (
+          <p className="card px-4 py-10 text-center text-sm text-slate-500">
+            {hasFilters ? tc('noResults') : tc('empty')}
+          </p>
+        ) : (
+          rows.map((row) => (
+            <div key={row.id} className="card p-4">
+              <div className="flex items-start justify-between gap-3">
+                <Link
+                  href={`/sales/${row.id}`}
+                  prefetch={false}
+                  className="font-semibold text-slate-900 hover:underline"
+                >
+                  {row.receiptNumber}
+                </Link>
+                <span
+                  className={
+                    'inline-flex shrink-0 rounded-full px-2 py-0.5 text-xs font-medium ' +
+                    (row.status === 'CONFIRMED'
+                      ? 'bg-emerald-50 text-emerald-700'
+                      : row.status === 'VOIDED'
+                        ? 'bg-red-50 text-red-700'
+                        : 'bg-amber-50 text-amber-700')
+                  }
+                >
+                  {t(STATUS_LABEL_KEYS[row.status] as never)}
+                </span>
+              </div>
+              <p className="mt-1 text-sm text-slate-700">{row.patient?.fullName ?? t('walkIn')}</p>
+              <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                <span>
+                  {formatInTz(row.saleDate, tz, { dateStyle: 'medium' })}
+                  {' · '}
+                  {t(PAYMENT_LABEL_KEYS[row.paymentMethod] as never)}
+                </span>
+                <span className="text-base font-semibold text-slate-900">
+                  {formatMoney(row.total)}
+                </span>
+              </div>
+            </div>
+          ))
+        )}
+      </div>
+
+      <div className="card hidden overflow-x-auto md:block">
         <table className="w-full text-left text-sm">
           <thead className="border-b border-slate-200 text-xs uppercase text-slate-500">
             <tr>

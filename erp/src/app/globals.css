@@ -108,6 +108,9 @@ body {
     system-ui,
     -apple-system,
     sans-serif;
+  /* Keep mobile browsers from inflating text after orientation changes. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 /* Shared primitives (plain CSS so they work without @apply). */
@@ -141,6 +144,23 @@ body {
 .input-field:disabled {
   background: #f5f5f4;
   color: #78716c;
+}
+/* iOS zooms the page when a focused control is under 16px. */
+@media (max-width: 640px) {
+  .input-field {
+    font-size: 1rem;
+    padding: 0.65rem 0.75rem;
+  }
+  .btn-primary,
+  .btn-secondary,
+  .btn-danger {
+    min-height: 2.75rem;
+    padding-block: 0.65rem;
+  }
+  /* Tables are swipeable, so avoid accidental text selection while scrolling. */
+  .table-scroll {
+    -webkit-overflow-scrolling: touch;
+  }
 }
 .input-field[aria-invalid='true'] {
   border-color: #dc2626;
@@ -273,7 +293,7 @@ body {
   transform: translateY(24px) scale(0.98);
   transition:
     opacity 0.4s ease,
-    transform 0.4s ease,
+    transform 0.4s ease;
 }
 .reveal-visible {
   opacity: 1;

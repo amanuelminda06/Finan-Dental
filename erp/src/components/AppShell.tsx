@@ -38,12 +38,14 @@ export default function AppShell({
   const pathname = usePathname();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
       if (event.key === 'Escape') {
         setDrawerOpen(false);
         setMenuOpen(false);
+        setSearchOpen(false);
       }
     }
     window.addEventListener('keydown', onKey);
@@ -54,9 +56,7 @@ export default function AppShell({
     ...module,
     items: module.items
       .filter((item) => item.roles.includes(user.role))
-      .map((item) =>
-        item.href === '/messages' ? { ...item, badge: messageCount } : item,
-      ),
+      .map((item) => (item.href === '/messages' ? { ...item, badge: messageCount } : item)),
   })).filter((module) => module.items.length > 0);
 
   return (
@@ -72,6 +72,8 @@ export default function AppShell({
       setDrawerOpen={setDrawerOpen}
       menuOpen={menuOpen}
       setMenuOpen={setMenuOpen}
+      searchOpen={searchOpen}
+      setSearchOpen={setSearchOpen}
       pathname={pathname}
     >
       {children}
@@ -86,6 +88,8 @@ type ShellProps = Props & {
   setDrawerOpen: (fn: (open: boolean) => boolean) => void;
   menuOpen: boolean;
   setMenuOpen: (fn: (open: boolean) => boolean) => void;
+  searchOpen: boolean;
+  setSearchOpen: (fn: (open: boolean) => boolean) => void;
   pathname: string;
 };
 
@@ -101,48 +105,87 @@ function Shell({
   setDrawerOpen,
   menuOpen,
   setMenuOpen,
+  searchOpen,
+  setSearchOpen,
   pathname,
   children,
 }: ShellProps) {
   const tn = useTranslations('nav');
   const tc = useTranslations('common');
+  const canSearch = user.role !== 'STAFF';
 
   const linkClass =
-    'block rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600';
+    'block rounded-lg px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600';
 
   return (
     <div className="min-h-screen">
       {trialBanner ? (
-        <div role="status" className="bg-amber-100 px-4 py-1 text-center text-xs font-semibold text-slate-900">
+        <div
+          role="status"
+          className="bg-amber-100 px-4 py-1 text-center text-xs font-semibold text-slate-900"
+        >
           {trialBannerText}
         </div>
       ) : null}
       <header className="sticky top-0 z-30 border-b border-accent/30 border-t-4 border-t-brand-500 bg-white">
-        <div className="flex h-14 items-center gap-3 px-4">
+        <div className="flex h-14 items-center gap-2 px-3 sm:gap-3 sm:px-4">
           <button
             type="button"
             className="btn-secondary md:hidden"
             aria-expanded={drawerOpen}
             aria-label={tn('menu')}
-            onClick={() => setDrawerOpen((open) => !open)}
+            onClick={() => {
+              setSearchOpen(() => false);
+              setDrawerOpen((open) => !open);
+            }}
           >
             ☰
           </button>
 
           <Link
             href="/dashboard"
-            className="flex items-center gap-2 text-sm font-semibold text-slate-900"
+            className="flex min-w-0 items-center gap-2 text-sm font-semibold text-slate-900"
           >
-            <SiteLogo height={56} className="rounded-md" src={logoUrl} alt={shortName} label={shortName} />
+            <SiteLogo
+              height={56}
+              heightClassName="h-9 w-9 sm:h-12 sm:w-12"
+              className="rounded-md"
+              src={logoUrl}
+              alt={shortName}
+              label={shortName}
+            />
           </Link>
 
-          {user.role !== 'STAFF' ? (
+          {canSearch ? (
             <div className="ml-2 hidden sm:block">
               <GlobalSearch />
             </div>
           ) : null}
 
-          <div className="ml-auto flex items-center gap-2 sm:gap-3">
+          <div className="ml-auto flex items-center gap-1.5 sm:gap-3">
+            {canSearch ? (
+              <button
+                type="button"
+                className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 sm:hidden"
+                aria-expanded={searchOpen}
+                aria-label={tc('search')}
+                onClick={() => {
+                  setDrawerOpen(() => false);
+                  setMenuOpen(() => false);
+                  setSearchOpen((open) => !open);
+                }}
+              >
+                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
+                  <circle cx="11" cy="11" r="6.5" stroke="currentColor" strokeWidth="2" />
+                  <path
+                    d="m16 16 4 4"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </button>
+            ) : null}
             <LocaleSwitcher />
 
             <div className="relative">
@@ -193,6 +236,11 @@ function Shell({
             </div>
           </div>
         </div>
+        {canSearch && searchOpen ? (
+          <div className="border-t border-slate-200 bg-white px-3 py-2 sm:hidden">
+            <GlobalSearch className="relative w-full" />
+          </div>
+        ) : null}
       </header>
 
       <div className="mx-auto flex w-full max-w-7xl">
@@ -211,7 +259,7 @@ function Shell({
           ))}
         </aside>
 
-        <main className="min-w-0 flex-1 px-4 py-6 md:px-6">{children}</main>
+        <main className="min-w-0 flex-1 px-3 py-5 sm:px-4 sm:py-6 md:px-6">{children}</main>
       </div>
 
       {drawerOpen ? (
@@ -222,12 +270,12 @@ function Shell({
             className="absolute inset-0 bg-slate-900/40"
             onClick={() => setDrawerOpen(() => false)}
           />
-          <nav className="absolute left-0 top-0 h-full w-64 bg-white p-3 shadow-xl">
-            <div className="mb-3 flex items-center justify-between px-2">
-              <span className="text-sm font-semibold">{shortName}</span>
+          <nav className="absolute left-0 top-0 flex h-full w-[min(18rem,85vw)] flex-col overflow-y-auto bg-white p-3 pb-8 shadow-xl">
+            <div className="mb-3 flex items-center justify-between gap-2 px-2">
+              <span className="min-w-0 truncate text-sm font-semibold">{shortName}</span>
               <button
                 type="button"
-                className="btn-secondary"
+                className="btn-secondary shrink-0"
                 onClick={() => setDrawerOpen(() => false)}
               >
                 {tc('close')}
@@ -243,6 +291,7 @@ function Shell({
                   onNavigate={() => {
                     setDrawerOpen(() => false);
                     setMenuOpen(() => false);
+                    setSearchOpen(() => false);
                   }}
                 />
               ))}

@@ -11,7 +11,9 @@ type GroupKey = keyof SearchResponse;
 const GROUPS: GroupKey[] = ['patients', 'sales', 'appointments'];
 
 /** Debounced global search in the header (server route is role-gated). */
-export default function GlobalSearch() {
+export default function GlobalSearch({
+  className = 'relative w-48 sm:w-64',
+}: { className?: string } = {}) {
   const t = useTranslations('app');
   const resolve = useTenantHref();
   const [open, setOpen] = useState(false);
@@ -67,7 +69,7 @@ export default function GlobalSearch() {
   const showDropdown = open && hasQuery && results;
 
   return (
-    <div ref={rootRef} className="relative w-48 sm:w-64">
+    <div ref={rootRef} className={className}>
       <input
         type="search"
         value={query}
@@ -105,7 +107,9 @@ export default function GlobalSearch() {
                         className="block px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-50"
                       >
                         <span className="block font-medium text-slate-800">{hit.title}</span>
-                        <span className="block truncate text-xs text-slate-400">{hit.subtitle}</span>
+                        <span className="block truncate text-xs text-slate-400">
+                          {hit.subtitle}
+                        </span>
                       </Link>
                     ))}
                   </div>

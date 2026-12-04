@@ -8,6 +8,11 @@ type SiteLogoProps = {
   label?: string;
   /** Rendered height in px; width follows the square 1:1 emblem ratio. */
   height?: number;
+  /**
+   * Responsive Tailwind size classes (e.g. `h-10 w-10 sm:h-14 sm:w-14`). When
+   * set it replaces the fixed px size so the emblem can scale on mobile.
+   */
+  heightClassName?: string;
   priority?: boolean;
   className?: string;
 };
@@ -18,9 +23,11 @@ export default function SiteLogo({
   alt,
   label = 'Clinic',
   height = 36,
+  heightClassName,
   priority = false,
   className = '',
 }: SiteLogoProps) {
+  const sizeClass = heightClassName ?? '';
   if (src) {
     return (
       <TenantImage
@@ -29,7 +36,7 @@ export default function SiteLogo({
         width={height}
         height={height}
         priority={priority}
-        className={className}
+        className={`${sizeClass} ${className}`.trim()}
       />
     );
   }
@@ -37,8 +44,8 @@ export default function SiteLogo({
     <span
       role="img"
       aria-label={alt || label}
-      className={`inline-flex shrink-0 items-center justify-center rounded-md bg-brand-800 font-semibold text-brand-primary-contrast ${className}`}
-      style={{ width: height, height }}
+      className={`inline-flex shrink-0 items-center justify-center rounded-md bg-brand-800 font-semibold text-brand-primary-contrast ${sizeClass} ${className}`.trim()}
+      style={heightClassName ? undefined : { width: height, height }}
     >
       {(label.trim()[0] ?? 'C').toUpperCase()}
     </span>

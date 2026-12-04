@@ -27,7 +27,12 @@ type Props = {
   showClinicName?: boolean;
 };
 
-export default function PublicHeader({ clinicName, phoneHref, logoUrl, showClinicName = false }: Props) {
+export default function PublicHeader({
+  clinicName,
+  phoneHref,
+  logoUrl,
+  showClinicName = false,
+}: Props) {
   const t = useTranslations('site');
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -55,16 +60,21 @@ export default function PublicHeader({ clinicName, phoneHref, logoUrl, showClini
       </Link>
     ));
 
-
-
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/30 bg-transparent">
       <div className="w-full px-4 sm:px-6">
-        <div className="flex h-16 w-full items-center gap-3 rounded-full bg-slate-200 px-5 sm:px-6">
-          <Link href="/" className="flex items-center gap-3" aria-label={clinicName}>
-            <SiteLogo height={64} priority src={logoUrl} alt={clinicName} label={clinicName} />
+        <div className="flex h-16 w-full items-center gap-2 rounded-full bg-slate-200 px-3 sm:gap-3 sm:px-6">
+          <Link href="/" className="flex min-w-0 items-center gap-3" aria-label={clinicName}>
+            <SiteLogo
+              height={64}
+              heightClassName="h-10 w-10 sm:h-14 sm:w-14"
+              priority
+              src={logoUrl}
+              alt={clinicName}
+              label={clinicName}
+            />
             {showClinicName ? (
-              <span className="hidden text-sm font-bold tracking-tight text-slate-900 sm:block">
+              <span className="hidden truncate text-sm font-bold tracking-tight text-slate-900 sm:block">
                 {clinicName}
               </span>
             ) : null}
@@ -128,20 +138,22 @@ export default function PublicHeader({ clinicName, phoneHref, logoUrl, showClini
       <div
         className={`overflow-hidden border-t transition-all duration-200 ease-out ${
           open
-            ? 'max-h-96 border-accent/30 opacity-100'
+            ? 'max-h-[calc(100dvh-4rem)] border-accent/30 opacity-100'
             : 'invisible max-h-0 border-transparent opacity-0'
         } lg:hidden`}
       >
-        <nav id="public-mobile-nav" className="bg-white px-4 pb-4 pt-2" aria-label={t('menuLabel')}>
-          <div className="flex flex-col gap-1">
-            {links(() => setOpen(false))}
-          </div>
-          <div className="mt-3 flex items-center gap-3">
+        <nav
+          id="public-mobile-nav"
+          className="max-h-[calc(100dvh-4rem)] overflow-y-auto bg-white px-4 pb-4 pt-2"
+          aria-label={t('menuLabel')}
+        >
+          <div className="flex flex-col gap-1">{links(() => setOpen(false))}</div>
+          <div className="mt-3 flex items-center gap-2 sm:gap-3">
             <PublicLocaleSwitcher />
             {phoneHref ? (
               <a
                 href={phoneHref}
-                className="flex-1 rounded-xl border border-secondary/40 px-4 py-2 text-center text-sm font-medium text-secondary"
+                className="flex-1 rounded-xl border border-secondary/40 px-4 py-2.5 text-center text-sm font-medium text-secondary"
               >
                 {t('callNow')}
               </a>
@@ -149,7 +161,7 @@ export default function PublicHeader({ clinicName, phoneHref, logoUrl, showClini
             <Link
               href="/book"
               onClick={() => setOpen(false)}
-              className="flex-1 rounded-xl bg-brand-500 px-4 py-2 text-center text-sm font-semibold text-brand-primary-contrast shadow-sm"
+              className="flex-1 rounded-xl bg-brand-500 px-4 py-2.5 text-center text-sm font-semibold text-brand-primary-contrast shadow-sm"
             >
               {t('bookAppointment')}
             </Link>

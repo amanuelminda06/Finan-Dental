@@ -158,7 +158,11 @@ export default async function AppointmentsPage({ searchParams }: { searchParams:
           {tc('next')}
         </Link>
 
-        <form method="get" action={await tenantServerHref('/appointments')} className="flex items-center gap-2">
+        <form
+          method="get"
+          action={await tenantServerHref('/appointments')}
+          className="flex items-center gap-2"
+        >
           <input type="hidden" name="view" value={view} />
           <input type="hidden" name="day" value={anchor} />
           <AutoSubmitSelect name="doctor" defaultValue={selectedDoctor} ariaLabel={t('doctor')}>
@@ -211,67 +215,116 @@ export default async function AppointmentsPage({ searchParams }: { searchParams:
           })}
         </div>
       ) : (
-        <div className="card overflow-x-auto p-5">
-          <table className="w-full text-left text-sm">
-            <thead>
-              <tr className="border-b border-slate-200 text-xs uppercase text-slate-500">
-                <th className="py-2 pr-3 font-medium">{t('when')}</th>
-                <th className="py-2 pr-3 font-medium">{t('patient')}</th>
-                <th className="py-2 pr-3 font-medium">{t('doctor')}</th>
-                <th className="py-2 pr-3 font-medium">{t('service')}</th>
-                <th className="py-2 pr-3 font-medium">{tc('status')}</th>
-                <th className="py-2 pr-3 font-medium">{t('source')}</th>
-                <th className="py-2 font-medium" />
-              </tr>
-            </thead>
-            <tbody>
-              {rows.length === 0 ? (
-                <tr>
-                  <td colSpan={7} className="py-6 text-center text-slate-500">
-                    {tc('noResults')}
-                  </td>
+        <>
+          {/* Phones: one card per appointment so the action buttons stay reachable. */}
+          <div className="space-y-2 md:hidden">
+            {rows.length === 0 ? (
+              <p className="card px-4 py-10 text-center text-sm text-slate-500">
+                {tc('noResults')}
+              </p>
+            ) : (
+              appointments.map((row) => (
+                <div key={row.id} className="card p-4">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="font-semibold text-slate-900">{row.patientName}</p>
+                      <p className="mt-0.5 text-xs text-slate-500">
+                        {formatInTz(row.startsAt, tz, {
+                          weekday: 'short',
+                          month: 'short',
+                          day: 'numeric',
+                          hour: 'numeric',
+                          minute: '2-digit',
+                        })}
+                      </p>
+                    </div>
+                    <span
+                      className={`inline-flex shrink-0 rounded-full px-2 py-0.5 text-xs font-medium ${
+                        STATUS_CLASS[row.status] ?? 'bg-slate-100 text-slate-600'
+                      }`}
+                    >
+                      {t(APPOINTMENT_STATUS_LABEL_KEYS[row.status as never] as never)}
+                    </span>
+                  </div>
+                  <p className="mt-2 text-sm text-slate-600">
+                    {row.doctorName}
+                    {row.serviceName ? ` · ${row.serviceName}` : ''}
+                  </p>
+                  <div className="mt-3">
+                    <AppointmentRowButtons
+                      appointment={asRowAppointment(row, tz)}
+                      canOverride={actor.role === 'OWNER'}
+                      doctors={doctorOptions}
+                      services={serviceOptions}
+                    />
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
+
+          <div className="card hidden overflow-x-auto p-5 md:block">
+            <table className="w-full text-left text-sm">
+              <thead>
+                <tr className="border-b border-slate-200 text-xs uppercase text-slate-500">
+                  <th className="py-2 pr-3 font-medium">{t('when')}</th>
+                  <th className="py-2 pr-3 font-medium">{t('patient')}</th>
+                  <th className="py-2 pr-3 font-medium">{t('doctor')}</th>
+                  <th className="py-2 pr-3 font-medium">{t('service')}</th>
+                  <th className="py-2 pr-3 font-medium">{tc('status')}</th>
+                  <th className="py-2 pr-3 font-medium">{t('source')}</th>
+                  <th className="py-2 font-medium" />
                 </tr>
-              ) : (
-                appointments.map((row) => (
-                  <tr key={row.id} className="border-b border-slate-100 last:border-0">
-                    <td className="py-2 pr-3 text-slate-800">
-                      {formatInTz(row.startsAt, tz, {
-                        weekday: 'short',
-                        month: 'short',
-                        day: 'numeric',
-                        hour: 'numeric',
-                        minute: '2-digit',
-                      })}
-                    </td>
-                    <td className="py-2 pr-3 font-medium text-slate-900">{row.patientName}</td>
-                    <td className="py-2 pr-3 text-slate-700">{row.doctorName}</td>
-                    <td className="py-2 pr-3 text-slate-600">{row.serviceName ?? '—'}</td>
-                    <td className="py-2 pr-3">
-                      <span
-                        className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${
-                          STATUS_CLASS[row.status] ?? 'bg-slate-100 text-slate-600'
-                        }`}
-                      >
-                        {t(APPOINTMENT_STATUS_LABEL_KEYS[row.status as never] as never)}
-                      </span>
-                    </td>
-                    <td className="py-2 pr-3 text-xs text-slate-500">
-                      {t(APPOINTMENT_SOURCE_LABEL_KEYS[row.createdFrom as never] as never)}
-                    </td>
-                    <td className="py-2 text-right">
-                      <AppointmentRowButtons
-                        appointment={asRowAppointment(row, tz)}
-                        canOverride={actor.role === 'OWNER'}
-                        doctors={doctorOptions}
-                        services={serviceOptions}
-                      />
+              </thead>
+              <tbody>
+                {rows.length === 0 ? (
+                  <tr>
+                    <td colSpan={7} className="py-6 text-center text-slate-500">
+                      {tc('noResults')}
                     </td>
                   </tr>
-                ))
-              )}
-            </tbody>
-          </table>
-        </div>
+                ) : (
+                  appointments.map((row) => (
+                    <tr key={row.id} className="border-b border-slate-100 last:border-0">
+                      <td className="py-2 pr-3 text-slate-800">
+                        {formatInTz(row.startsAt, tz, {
+                          weekday: 'short',
+                          month: 'short',
+                          day: 'numeric',
+                          hour: 'numeric',
+                          minute: '2-digit',
+                        })}
+                      </td>
+                      <td className="py-2 pr-3 font-medium text-slate-900">{row.patientName}</td>
+                      <td className="py-2 pr-3 text-slate-700">{row.doctorName}</td>
+                      <td className="py-2 pr-3 text-slate-600">{row.serviceName ?? '—'}</td>
+                      <td className="py-2 pr-3">
+                        <span
+                          className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${
+                            STATUS_CLASS[row.status] ?? 'bg-slate-100 text-slate-600'
+                          }`}
+                        >
+                          {t(APPOINTMENT_STATUS_LABEL_KEYS[row.status as never] as never)}
+                        </span>
+                      </td>
+                      <td className="py-2 pr-3 text-xs text-slate-500">
+                        {t(APPOINTMENT_SOURCE_LABEL_KEYS[row.createdFrom as never] as never)}
+                      </td>
+                      <td className="py-2 text-right">
+                        <AppointmentRowButtons
+                          appointment={asRowAppointment(row, tz)}
+                          canOverride={actor.role === 'OWNER'}
+                          doctors={doctorOptions}
+                          services={serviceOptions}
+                        />
+                      </td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
+        </>
       )}
     </div>
   );

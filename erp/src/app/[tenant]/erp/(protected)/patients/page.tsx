@@ -169,7 +169,66 @@ export default async function PatientsPage({ searchParams }: { searchParams: Sea
         </div>
       </form>
 
-      <div className="card overflow-x-auto">
+      {/* Phones: a stacked card per patient instead of a horizontally scrolling table. */}
+      <div className="space-y-2 md:hidden">
+        {rows.length === 0 ? (
+          <p className="card px-4 py-10 text-center text-sm text-slate-500">
+            {q || dateFrom || dateTo || status ? tc('noResults') : tc('empty')}
+          </p>
+        ) : (
+          rows.map((row) => (
+            <div key={row.id} className="card p-4">
+              <div className="flex items-start justify-between gap-3">
+                <Link
+                  href={`/patients/${row.id}`}
+                  prefetch={false}
+                  className="min-w-0 font-semibold text-slate-900 hover:underline"
+                >
+                  {row.fullName}
+                </Link>
+                <span
+                  className={
+                    'inline-flex shrink-0 rounded-full px-2 py-0.5 text-xs font-medium ' +
+                    (row.active ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500')
+                  }
+                >
+                  {row.active ? tc('active') : tc('inactive')}
+                </span>
+              </div>
+              <dl className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-sm">
+                <div>
+                  <dt className="text-xs text-slate-400">{t('idNo')}</dt>
+                  <dd className="text-slate-700">{row.idNo ?? '—'}</dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-slate-400">
+                    {t('sex')} · {t('age')}
+                  </dt>
+                  <dd className="text-slate-700">
+                    {sexLabel(row.sex)}
+                    {row.birthDate ? ` · ${ageInYears(row.birthDate)}` : ''}
+                  </dd>
+                </div>
+              </dl>
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm">
+                <a href={`tel:${row.phoneE164}`} className="font-medium text-secondary">
+                  {row.phoneE164}
+                </a>
+                <span className="text-xs text-slate-400">
+                  {row.createdAt.toISOString().slice(0, 10)}
+                </span>
+              </div>
+              {row.doNotMessage ? (
+                <span className="mt-2 inline-flex rounded-full bg-red-50 px-2 py-0.5 text-xs font-medium text-red-700">
+                  {t('dnmYes')}
+                </span>
+              ) : null}
+            </div>
+          ))
+        )}
+      </div>
+
+      <div className="card hidden overflow-x-auto md:block">
         <table className="w-full text-left text-sm">
           <thead className="border-b border-slate-200 text-xs uppercase text-slate-500">
             <tr>

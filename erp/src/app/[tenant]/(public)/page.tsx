@@ -56,7 +56,12 @@ export default async function HomePage() {
     ]);
 
   const heroUrl = '/hero-tenants.png';
-  const heroLogoHeight = tenant.slug === 'zemadental' ? 288 : 96;
+  // The emblem is intentionally large on desktop; scale it down on phones so
+  // the promise, headline and CTAs stay above the fold.
+  const heroLogo =
+    tenant.slug === 'zemadental'
+      ? { height: 288, heightClassName: 'h-24 w-24 sm:h-40 sm:w-40' }
+      : { height: 96, heightClassName: 'h-16 w-16 sm:h-24 sm:w-24' };
   const phonePrimary = tenantBrand.phones[0] ?? null;
   const phonePrimaryHref = telLink(phonePrimary);
   const featured = services.slice(0, 6);
@@ -115,11 +120,11 @@ export default async function HomePage() {
           aria-hidden="true"
         />
         <div className="absolute inset-0 bg-brand-900/10" aria-hidden="true" />
-        <div className="relative mx-auto w-full max-w-6xl px-4 py-24 sm:px-6 lg:py-32">
+        <div className="relative mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:py-32">
           <div className="max-w-2xl">
             <div className="flex flex-wrap items-center gap-4">
               <SiteLogo
-                height={heroLogoHeight}
+                {...heroLogo}
                 priority
                 src={tenantBrand.logoUrl}
                 alt={tenantBrand.clinicName}
@@ -129,13 +134,13 @@ export default async function HomePage() {
             <p className="mt-5 inline-flex rounded-full bg-accent-50 px-3 py-1 text-sm font-medium text-secondary ring-1 ring-secondary/20">
               {pick(locale, content.hero_promise)}
             </p>
-            <h1 className="mt-5 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
+            <h1 className="mt-5 text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl">
               {pick(locale, content.hero_title)}
             </h1>
-            <p className="mt-5 max-w-xl text-lg text-slate-600">
+            <p className="mt-4 max-w-xl text-base text-slate-600 sm:mt-5 sm:text-lg">
               {pick(locale, content.hero_subtitle)}
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-7 flex flex-wrap gap-3 sm:mt-8">
               <Link
                 href="/book"
                 className="rounded-xl bg-brand-500 px-6 py-3 text-base font-semibold text-brand-primary-contrast shadow-sm transition-colors hover:bg-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
@@ -199,11 +204,11 @@ export default async function HomePage() {
           <Reveal delay={40}>
             <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {featured.map((service) => {
-                const name = locale === 'am' ? service.nameAm ?? service.nameEn : service.nameEn;
+                const name = locale === 'am' ? (service.nameAm ?? service.nameEn) : service.nameEn;
                 const description =
                   locale === 'am'
-                    ? service.descriptionAm ?? service.descriptionEn ?? ''
-                    : service.descriptionEn ?? service.descriptionAm ?? '';
+                    ? (service.descriptionAm ?? service.descriptionEn ?? '')
+                    : (service.descriptionEn ?? service.descriptionAm ?? '');
                 const imageSrc = publicServiceImageUrl(service.id, service.imageUrl);
                 return (
                   <article key={service.id} className="card card-hover overflow-hidden">
@@ -250,32 +255,29 @@ export default async function HomePage() {
             <Reveal delay={40}>
               <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                 {shownDoctors.map((doctor) => (
-                  <div
-                    key={doctor.id}
-                    className="card card-hover p-6 text-center"
-                  >
-                  <div className="flex justify-center">
-                    <DoctorAvatar
-                      doctorId={doctor.id}
-                      name={doctor.name}
-                      photoUrl={doctor.photoUrl}
-                      alt={t('doctors.photoAlt', { name: doctor.name })}
-                      size={72}
-                    />
+                  <div key={doctor.id} className="card card-hover p-6 text-center">
+                    <div className="flex justify-center">
+                      <DoctorAvatar
+                        doctorId={doctor.id}
+                        name={doctor.name}
+                        photoUrl={doctor.photoUrl}
+                        alt={t('doctors.photoAlt', { name: doctor.name })}
+                        size={72}
+                      />
+                    </div>
+                    <h3 className="mt-4 font-semibold text-slate-900">{doctor.name}</h3>
+                    {doctor.specialty ? (
+                      <p className="text-sm text-slate-500">{doctor.specialty}</p>
+                    ) : null}
+                    <div className="mt-3 flex justify-center">
+                      <DoctorStatusBadge
+                        status={doctor.status}
+                        nextShiftStartsAt={doctor.nextShiftStartsAt}
+                        timeZone={profile.timezone}
+                      />
+                    </div>
                   </div>
-                  <h3 className="mt-4 font-semibold text-slate-900">{doctor.name}</h3>
-                  {doctor.specialty ? (
-                    <p className="text-sm text-slate-500">{doctor.specialty}</p>
-                  ) : null}
-                  <div className="mt-3 flex justify-center">
-                    <DoctorStatusBadge
-                      status={doctor.status}
-                      nextShiftStartsAt={doctor.nextShiftStartsAt}
-                      timeZone={profile.timezone}
-                    />
-                  </div>
-                </div>
-              ))}
+                ))}
               </div>
             </Reveal>
           ) : (
@@ -292,7 +294,9 @@ export default async function HomePage() {
       {announcements.length ? (
         <section id="announcements" className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6">
           <div className="accent-line mb-4" aria-hidden="true" />
-          <h2 className="text-2xl font-bold text-slate-900 sm:text-3xl">{t('home.announcementsTitle')}</h2>
+          <h2 className="text-2xl font-bold text-slate-900 sm:text-3xl">
+            {t('home.announcementsTitle')}
+          </h2>
           <Reveal delay={40}>
             <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {announcements.map((item, index) => (
@@ -340,10 +344,7 @@ export default async function HomePage() {
           <Reveal delay={40}>
             <div className="mt-8 grid gap-5 sm:grid-cols-3">
               {testimonials.map((item, index) => (
-                <blockquote
-                  key={index}
-                  className="card card-hover p-6 text-slate-700"
-                >
+                <blockquote key={index} className="card card-hover p-6 text-slate-700">
                   {item.rating ? (
                     <span
                       role="img"
@@ -359,9 +360,7 @@ export default async function HomePage() {
                     </span>
                   ) : null}
                   <p className="text-sm">“{item.text}”</p>
-                  <footer className="mt-4 text-sm font-semibold text-slate-900">
-                    {item.name}
-                  </footer>
+                  <footer className="mt-4 text-sm font-semibold text-slate-900">{item.name}</footer>
                 </blockquote>
               ))}
             </div>
