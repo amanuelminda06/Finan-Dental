@@ -131,7 +131,7 @@ export default async function HomePage() {
                 label={tenantBrand.shortName}
               />
             </div>
-            <p className="mt-5 inline-flex max-w-[17rem] rounded-full bg-accent-50 px-3 py-1 text-left text-xs font-medium leading-snug text-balance text-secondary ring-1 ring-secondary/20 sm:max-w-none sm:text-sm">
+            <p className="mt-5 max-w-[17rem] text-left text-xs font-medium leading-snug text-balance text-secondary sm:max-w-none sm:text-sm">
               {pick(locale, content.hero_promise)}
             </p>
             <h1 className="mt-5 text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl">
