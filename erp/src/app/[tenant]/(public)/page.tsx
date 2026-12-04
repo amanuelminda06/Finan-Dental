@@ -253,9 +253,9 @@ export default async function HomePage() {
           <p className="mt-2 text-slate-600">{t('home.doctorsIntro')}</p>
           {shownDoctors.length ? (
             <Reveal delay={40}>
-              <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="mt-8 grid grid-cols-3 gap-3 sm:gap-5 md:grid-cols-4">
                 {shownDoctors.map((doctor) => (
-                  <div key={doctor.id} className="card card-hover p-6 text-center">
+                  <div key={doctor.id} className="card card-hover p-2 text-center sm:p-6">
                     <div className="flex justify-center">
                       <DoctorAvatar
                         doctorId={doctor.id}
@@ -265,15 +265,20 @@ export default async function HomePage() {
                         size={72}
                       />
                     </div>
-                    <h3 className="mt-4 font-semibold text-slate-900">{doctor.name}</h3>
+                    <h3 className="mt-3 text-sm font-semibold break-words text-slate-900 sm:mt-4 sm:text-base">
+                      {doctor.name}
+                    </h3>
                     {doctor.specialty ? (
-                      <p className="text-sm text-slate-500">{doctor.specialty}</p>
+                      <p className="text-[11px] break-words text-slate-500 sm:text-sm">
+                        {doctor.specialty}
+                      </p>
                     ) : null}
-                    <div className="mt-3 flex justify-center">
+                    <div className="mt-2 flex justify-center sm:mt-3">
                       <DoctorStatusBadge
                         status={doctor.status}
                         nextShiftStartsAt={doctor.nextShiftStartsAt}
                         timeZone={profile.timezone}
+                        className="max-w-full text-center leading-tight"
                       />
                     </div>
                   </div>
