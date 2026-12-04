@@ -117,7 +117,7 @@ function Shell({
           {trialBannerText}
         </div>
       ) : null}
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white">
+      <header className="sticky top-0 z-30 border-b border-accent/30 bg-white">
         <div className="flex h-14 items-center gap-3 px-4">
           <button
             type="button"

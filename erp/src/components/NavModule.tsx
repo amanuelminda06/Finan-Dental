@@ -59,8 +59,8 @@ export default function NavModule({ module, pathname, className, onNavigate }: P
               className={
                 className +
                 (isActiveHref(item.href)
-                  ? ' bg-brand-100 text-slate-900'
-                  : ' text-slate-600 hover:bg-brand-50 hover:text-brand-900')
+                  ? ' border-l-2 border-accent bg-brand-100 text-slate-900'
+                  : ' border-l-2 border-transparent text-slate-600 hover:bg-secondary-50 hover:text-secondary')
               }
             >
               {t(item.labelKey as 'dashboard')}

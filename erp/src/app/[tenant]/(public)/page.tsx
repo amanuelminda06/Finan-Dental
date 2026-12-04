@@ -126,7 +126,7 @@ export default async function HomePage() {
                 label={tenantBrand.shortName}
               />
             </div>
-            <p className="mt-5 inline-flex rounded-full bg-white px-3 py-1 text-sm font-medium text-brand-800 ring-1 ring-brand-100">
+            <p className="mt-5 inline-flex rounded-full bg-accent-50 px-3 py-1 text-sm font-medium text-secondary ring-1 ring-secondary/20">
               {pick(locale, content.hero_promise)}
             </p>
             <h1 className="mt-5 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
@@ -228,7 +228,7 @@ export default async function HomePage() {
           </p>
         )}
         <div className="mt-8">
-          <Link href="/services" className="font-semibold text-brand-800 hover:text-brand-900">
+          <Link href="/services" className="font-semibold text-secondary hover:text-secondary-800">
             {t('home.viewAllServices')} →
           </Link>
         </div>
@@ -277,7 +277,7 @@ export default async function HomePage() {
             <p className="mt-6 text-slate-600">{t('doctors.empty')}</p>
           )}
           <div className="mt-8">
-            <Link href="/doctors" className="font-semibold text-brand-800 hover:text-brand-900">
+            <Link href="/doctors" className="font-semibold text-secondary hover:text-secondary-800">
               {t('home.viewAllDoctors')} →
             </Link>
           </div>
@@ -382,7 +382,7 @@ export default async function HomePage() {
               {phonePrimaryHref ? (
                 <a
                   href={phonePrimaryHref}
-                  className="rounded-xl border border-brand-200 px-6 py-3 text-base font-semibold text-brand-primary-contrast transition-colors hover:bg-brand-700"
+                  className="rounded-xl border border-accent/60 px-6 py-3 text-base font-semibold text-brand-primary-contrast transition-colors hover:bg-brand-700"
                 >
                   {phonePrimary}
                 </a>

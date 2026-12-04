@@ -20,7 +20,16 @@
   --color-brand-primary-contrast: var(--brand-primary-contrast);
   --color-brand-secondary-contrast: var(--brand-secondary-contrast);
   --color-secondary: var(--brand-secondary);
+  --color-secondary-50: var(--finan-brand-secondary-50);
+  --color-secondary-100: var(--finan-brand-secondary-100);
+  --color-secondary-200: var(--finan-brand-secondary-200);
+  --color-secondary-600: var(--finan-brand-secondary-600);
+  --color-secondary-700: var(--finan-brand-secondary-700);
+  --color-secondary-800: var(--finan-brand-secondary-800);
   --color-accent: var(--brand-accent);
+  --color-accent-50: var(--finan-brand-accent-50);
+  --color-accent-100: var(--finan-brand-accent-100);
+  --color-accent-600: var(--finan-brand-accent-600);
 }
 
 :root {
@@ -46,6 +55,17 @@
   --finan-brand-primary-800: color-mix(in srgb, var(--brand-primary) 60%, black);
   --finan-brand-primary-900: color-mix(in srgb, var(--brand-primary) 75%, black);
   --finan-brand-primary-950: color-mix(in srgb, var(--brand-primary) 85%, black);
+
+  --finan-brand-secondary-50: color-mix(in srgb, var(--brand-secondary) 8%, white);
+  --finan-brand-secondary-100: color-mix(in srgb, var(--brand-secondary) 16%, white);
+  --finan-brand-secondary-200: color-mix(in srgb, var(--brand-secondary) 28%, white);
+  --finan-brand-secondary-600: color-mix(in srgb, var(--brand-secondary) 30%, black);
+  --finan-brand-secondary-700: color-mix(in srgb, var(--brand-secondary) 45%, black);
+  --finan-brand-secondary-800: color-mix(in srgb, var(--brand-secondary) 60%, black);
+
+  --finan-brand-accent-50: color-mix(in srgb, var(--brand-accent) 10%, white);
+  --finan-brand-accent-100: color-mix(in srgb, var(--brand-accent) 20%, white);
+  --finan-brand-accent-600: color-mix(in srgb, var(--brand-accent) 30%, black);
   --color-brand-50: var(--finan-brand-primary-50);
   --color-brand-100: var(--finan-brand-primary-100);
   --color-brand-200: var(--finan-brand-primary-200);
@@ -64,11 +84,20 @@
   --brand: var(--brand-primary);
   --brand-hover: var(--brand-secondary);
   --brand-soft: var(--color-brand-50);
-  --brand-line: var(--brand-secondary);
+  --brand-line: var(--brand-accent);
   --brand-link: var(--finan-brand-primary-800);
-  --brand-link-hover: var(--finan-brand-primary-900);
+  --brand-link-hover: var(--brand-secondary);
   --color-brand-primary-contrast: var(--brand-primary-contrast);
   --color-brand-secondary-contrast: var(--brand-secondary-contrast);
+  --color-secondary-50: var(--finan-brand-secondary-50);
+  --color-secondary-100: var(--finan-brand-secondary-100);
+  --color-secondary-200: var(--finan-brand-secondary-200);
+  --color-secondary-600: var(--finan-brand-secondary-600);
+  --color-secondary-700: var(--finan-brand-secondary-700);
+  --color-secondary-800: var(--finan-brand-secondary-800);
+  --color-accent-50: var(--finan-brand-accent-50);
+  --color-accent-100: var(--finan-brand-accent-100);
+  --color-accent-600: var(--finan-brand-accent-600);
 }
 
 body {

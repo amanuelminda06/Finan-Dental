@@ -47,7 +47,7 @@ export default async function PublicFooter({
   ];
 
   return (
-    <footer className="border-t-2 border-brand-600 bg-slate-50">
+    <footer className="border-t-2 border-accent bg-slate-50">
       <div className="mx-auto grid w-full max-w-6xl gap-6 px-4 py-10 sm:px-6 md:grid-cols-3">
         <div>
           <p className="mt-2 text-sm text-slate-600">{t('footerAbout', { clinic: clinicName })}</p>
@@ -61,7 +61,7 @@ export default async function PublicFooter({
                   target="_blank"
                   rel="noopener noreferrer"
                   title={link.label}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-300 text-slate-600 hover:bg-brand-50 hover:text-brand-800"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-secondary/30 text-secondary hover:bg-secondary-50 hover:text-secondary-800"
                 >
                   <SocialIcon platform={link.platform} />
                   <span className="sr-only">{link.label}</span>
@@ -72,13 +72,13 @@ export default async function PublicFooter({
         </div>
 
         <nav aria-label={t('footerQuickLinks')}>
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-brand-800">
             {t('footerQuickLinks')}
           </h2>
           <ul className="mt-2 space-y-1 text-sm text-slate-600">
             {quickLinks.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} className="hover:text-brand-800">
+                <Link href={link.href} className="hover:text-secondary">
                   {link.label}
                 </Link>
               </li>
@@ -87,14 +87,14 @@ export default async function PublicFooter({
         </nav>
 
         <div>
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-brand-800">
             {t('footerContact')}
           </h2>
           <ul className="mt-2 space-y-1 text-sm text-slate-600">
             <li>{address || t('contact.pending')}</li>
             {phone ? (
               <li>
-                <a href={phoneHref ?? '#'} className="hover:text-brand-900">
+                <a href={phoneHref ?? '#'} className="hover:text-secondary">
                   {phone}
                 </a>
               </li>

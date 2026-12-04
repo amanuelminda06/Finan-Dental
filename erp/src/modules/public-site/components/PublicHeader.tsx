@@ -47,8 +47,8 @@ export default function PublicHeader({ clinicName, phoneHref, logoUrl, showClini
         aria-current={isActive(link.href) ? 'page' : undefined}
         className={`relative rounded-xl px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-800 ${
           isActive(link.href)
-            ? 'after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-brand-800 text-brand-900'
-            : 'text-slate-600 hover:bg-brand-50 hover:text-brand-900'
+            ? 'after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-accent text-brand-900'
+            : 'text-slate-600 hover:bg-secondary-50 hover:text-secondary'
         } ${className}`}
       >
         {t(link.labelKey as never)}
@@ -81,7 +81,7 @@ export default function PublicHeader({ clinicName, phoneHref, logoUrl, showClini
             {phoneHref ? (
               <a
                 href={phoneHref}
-                className="hidden items-center rounded-xl border border-brand-200 px-3 py-2 text-sm font-medium text-brand-900 transition-colors hover:bg-brand-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-800 md:inline-flex"
+                className="hidden items-center rounded-xl border border-secondary/40 px-3 py-2 text-sm font-medium text-secondary transition-colors hover:bg-secondary-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary md:inline-flex"
               >
                 {t('callNow')}
               </a>
@@ -128,7 +128,7 @@ export default function PublicHeader({ clinicName, phoneHref, logoUrl, showClini
       <div
         className={`overflow-hidden border-t transition-all duration-200 ease-out ${
           open
-            ? 'max-h-96 border-brand-100 opacity-100'
+            ? 'max-h-96 border-accent/30 opacity-100'
             : 'invisible max-h-0 border-transparent opacity-0'
         } lg:hidden`}
       >
@@ -141,7 +141,7 @@ export default function PublicHeader({ clinicName, phoneHref, logoUrl, showClini
             {phoneHref ? (
               <a
                 href={phoneHref}
-                className="flex-1 rounded-xl border border-brand-200 px-4 py-2 text-center text-sm font-medium text-brand-900"
+                className="flex-1 rounded-xl border border-secondary/40 px-4 py-2 text-center text-sm font-medium text-secondary"
               >
                 {t('callNow')}
               </a>
