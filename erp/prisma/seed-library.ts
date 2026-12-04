@@ -127,18 +127,33 @@ export const LIBRARY_PAIRS: {
     },
   ];
 
+async function resolveSeedId(
+  prisma: PrismaClient,
+  model: 'messageLibraryItem' | 'audience',
+  tenantId: string,
+  baseId: string,
+): Promise<string> {
+  // Keep legacy fixed IDs for the tenant that already owns them; use
+  // tenant-scoped IDs for every other tenant to avoid cross-tenant collisions.
+  const existing = await (prisma as any)[model].findUnique({ where: { id: baseId }, select: { tenantId: true } });
+  if (!existing || existing.tenantId === tenantId) return baseId;
+  return `seed-${tenantId}-${baseId}`;
+}
+
 export async function seedMessageLibrary(prisma: PrismaClient, createdBy: string, tenantIdOverride?: string): Promise<number> {
   const tenantId = tenantIdOverride ?? (await ensureSeedTenant(prisma));
   for (const item of LIBRARY_PAIRS) {
+    const id = await resolveSeedId(prisma, 'messageLibraryItem', tenantId, item.id);
+    const idAm = await resolveSeedId(prisma, 'messageLibraryItem', tenantId, `${item.id}-am`);
     await prisma.messageLibraryItem.upsert({
-      where: { id: item.id },
+      where: { id },
       update: {
         category: item.category,
         useCount: { increment: 0 },
       },
       create: {
         tenantId,
-        id: item.id,
+        id,
         title: item.title,
         category: item.category,
         language: 'en',
@@ -148,11 +163,11 @@ export async function seedMessageLibrary(prisma: PrismaClient, createdBy: string
       },
     });
     await prisma.messageLibraryItem.upsert({
-      where: { id: `${item.id}-am` },
+      where: { id: idAm },
       update: {},
       create: {
         tenantId,
-        id: `${item.id}-am`,
+        id: idAm,
         title: item.title,
         category: item.category,
         language: 'am',
@@ -181,12 +196,13 @@ const AUDIENCES: { id: string; name: string; filter: Record<string, unknown> }[]
 export async function seedAudiences(prisma: PrismaClient, createdBy: string, tenantIdOverride?: string): Promise<number> {
   const tenantId = tenantIdOverride ?? (await ensureSeedTenant(prisma));
   for (const audience of AUDIENCES) {
+    const id = await resolveSeedId(prisma, 'audience', tenantId, audience.id);
     await prisma.audience.upsert({
-      where: { id: audience.id },
+      where: { id },
       update: { name: audience.name, filterJson: audience.filter as Prisma.InputJsonValue },
       create: {
         tenantId,
-        id: audience.id,
+        id,
         name: audience.name,
         filterJson: audience.filter as Prisma.InputJsonValue,
         createdBy,

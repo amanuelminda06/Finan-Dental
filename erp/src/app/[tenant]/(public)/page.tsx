@@ -55,7 +55,7 @@ export default async function HomePage() {
       getRequestTenant(),
     ]);
 
-  const heroUrl = tenantBrand.heroUrl ? tenantHref(tenantBrand.heroUrl, tenant.slug) : null;
+  const heroUrl = '/hero-tenants.png';
   const heroLogoHeight = tenant.slug === 'zemadental' ? 288 : 96;
   const phonePrimary = tenantBrand.phones[0] ?? null;
   const phonePrimaryHref = telLink(phonePrimary);

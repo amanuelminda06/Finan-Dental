@@ -22,13 +22,13 @@ function detectMime(data: Buffer): string {
  */
 export class DatabaseStorage implements StorageProvider {
   async put(key: string, data: Buffer): Promise<string> {
-    await prisma.storedFile.create({
-      data: {
-        tenantId: await getTenantId(),
-        key,
-        mimeType: detectMime(data),
-        data: data as never,
-      },
+    const tenantId = await getTenantId();
+    const mimeType = detectMime(data);
+    const payload = data as never;
+    await prisma.storedFile.upsert({
+      where: { tenantId_key: { tenantId, key } },
+      update: { mimeType, data: payload },
+      create: { tenantId, key, mimeType, data: payload },
     });
     return key;
   }

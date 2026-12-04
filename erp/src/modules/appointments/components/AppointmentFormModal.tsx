@@ -161,6 +161,8 @@ export default function AppointmentFormModal({
 
         <form onSubmit={onSubmit} className="space-y-4">
           <input type="hidden" name="id" value={initial?.id ?? ''} />
+          {/* Always mounted so a picked patient survives the card replacing the search box. */}
+          <input type="hidden" name="patientId" value={patientIdField} />
 
           {/* Patient selection */}
           <div className="space-y-2">
@@ -237,7 +239,6 @@ export default function AppointmentFormModal({
                   autoComplete="off"
                   aria-invalid={!!fieldError('patientId') && !quickCreate}
                 />
-                <input type="hidden" name="patientId" value={patientIdField} />
                 {results.length > 0 ? (
                   <ul className="absolute z-10 mt-1 w-full rounded-lg border border-slate-200 bg-white shadow-lg">
                     {results.map((result) => (
