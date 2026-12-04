@@ -88,7 +88,7 @@ export default function PublicHeader({ clinicName, phoneHref, logoUrl, showClini
             ) : null}
             <Link
               href="/book"
-              className="hidden rounded-xl bg-brand-800 px-4 py-2 text-sm font-semibold text-brand-primary-contrast shadow-sm transition-colors hover:bg-brand-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-900 sm:inline-flex"
+              className="hidden rounded-xl bg-brand-500 px-4 py-2 text-sm font-semibold text-brand-primary-contrast shadow-sm transition-colors hover:bg-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 sm:inline-flex"
             >
               {t('bookAppointment')}
             </Link>
@@ -149,7 +149,7 @@ export default function PublicHeader({ clinicName, phoneHref, logoUrl, showClini
             <Link
               href="/book"
               onClick={() => setOpen(false)}
-              className="flex-1 rounded-xl bg-brand-800 px-4 py-2 text-center text-sm font-semibold text-brand-primary-contrast shadow-sm"
+              className="flex-1 rounded-xl bg-brand-500 px-4 py-2 text-center text-sm font-semibold text-brand-primary-contrast shadow-sm"
             >
               {t('bookAppointment')}
             </Link>

@@ -47,7 +47,7 @@ export default function PublicLocaleSwitcher() {
           onClick={() => switchTo(code)}
           aria-pressed={active === code}
           className={`rounded-full px-2.5 py-1 text-xs font-semibold transition-colors ${
-            active === code ? 'bg-brand-800 text-brand-primary-contrast' : 'text-slate-600 hover:bg-slate-100'
+            active === code ? 'bg-brand-500 text-brand-primary-contrast' : 'text-slate-600 hover:bg-slate-100'
           }`}
         >
           {label}

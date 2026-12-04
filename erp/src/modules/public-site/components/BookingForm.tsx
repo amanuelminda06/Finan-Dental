@@ -307,7 +307,7 @@ export default function BookingForm({ services, windows, minDate }: Props) {
         <button
           type="submit"
           disabled={status === 'submitting'}
-          className="rounded-xl bg-brand-800 px-6 py-3 text-base font-semibold text-brand-primary-contrast hover:bg-brand-900 disabled:opacity-60"
+          className="rounded-xl bg-brand-500 px-6 py-3 text-base font-semibold text-brand-primary-contrast hover:bg-brand-700 disabled:opacity-60"
         >
           {status === 'submitting' ? t('book.submitting') : t('book.submit')}
         </button>

@@ -138,7 +138,7 @@ export default async function HomePage() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="/book"
-                className="rounded-xl bg-brand-800 px-6 py-3 text-base font-semibold text-brand-primary-contrast shadow-sm transition-colors hover:bg-brand-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+                className="rounded-xl bg-brand-500 px-6 py-3 text-base font-semibold text-brand-primary-contrast shadow-sm transition-colors hover:bg-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
               >
                 {t('bookAppointment')}
               </Link>
@@ -367,7 +367,7 @@ export default async function HomePage() {
         </section>
       ) : null}
 
-      <section className="bg-brand-800 text-brand-primary-contrast">
+      <section className="bg-brand-700 text-brand-primary-contrast">
         <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-14 sm:px-6 md:grid-cols-2 md:items-center">
           <div>
             <h2 className="text-2xl font-bold sm:text-3xl">{t('home.ctaTitle')}</h2>
@@ -375,7 +375,7 @@ export default async function HomePage() {
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 href="/book"
-                className="rounded-xl bg-white px-6 py-3 text-base font-semibold text-brand-primary-800 transition-colors hover:bg-brand-50"
+                className="rounded-xl bg-white px-6 py-3 text-base font-semibold text-brand-800 transition-colors hover:bg-brand-50"
               >
                 {t('bookAppointment')}
               </Link>
