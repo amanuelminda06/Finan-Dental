@@ -145,7 +145,7 @@ export default async function HomePage() {
               {phonePrimaryHref ? (
                 <a
                   href={phonePrimaryHref}
-                  className="rounded-xl border border-brand-300 px-6 py-3 text-base font-semibold text-brand-900 transition-colors hover:bg-brand-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+                  className="rounded-xl border border-secondary/40 px-6 py-3 text-base font-semibold text-secondary transition-colors hover:bg-secondary/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
                 >
                   {t('callNow')}
                 </a>
@@ -164,7 +164,7 @@ export default async function HomePage() {
                 ] as const
               ).map(([titleKey, textKey]) => (
                 <li key={titleKey} className="flex gap-4">
-                  <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-100 text-brand-800">
+                  <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-secondary/15 text-secondary">
                     <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" aria-hidden="true">
                       <path
                         d="M5 10.5 8.5 14 15 6.5"

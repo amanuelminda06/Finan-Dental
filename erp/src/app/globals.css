@@ -17,6 +17,8 @@
   --color-brand-800: var(--finan-brand-primary-800);
   --color-brand-900: var(--finan-brand-primary-900);
   --color-brand-950: var(--finan-brand-primary-950);
+  --color-brand-primary-contrast: var(--brand-primary-contrast);
+  --color-brand-secondary-contrast: var(--brand-secondary-contrast);
   --color-secondary: var(--brand-secondary);
   --color-accent: var(--brand-accent);
 }
