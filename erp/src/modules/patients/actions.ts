@@ -26,6 +26,49 @@ import { cancelPendingForPatient } from '@/modules/messaging';
 
 const PATIENT_ID_PHOTO_URL_PREFIX = '/api/uploads/';
 
+const PATIENT_ID_NO_RE = /^[A-Z]{3}[0-9]{4}$/;
+
+function nextPatientIdNo(max: string | null): string {
+  if (!max) return 'AAA0001';
+  const match = max.match(/^([A-Z]{3})(\d{4})$/);
+  if (!match) return 'AAA0001';
+  let letters = match[1];
+  let num = parseInt(match[2], 10);
+  if (num < 9999) {
+    num += 1;
+  } else {
+    num = 1;
+    const chars = letters.split('');
+    let i = 2;
+    while (i >= 0) {
+      if (chars[i] === 'Z') {
+        chars[i] = 'A';
+        i -= 1;
+      } else {
+        chars[i] = String.fromCharCode(chars[i].charCodeAt(0) + 1);
+        break;
+      }
+    }
+    if (i < 0) throw new Error('Patient ID sequence exhausted');
+    letters = chars.join('');
+  }
+  return `${letters}${String(num).padStart(4, '0')}`;
+}
+
+async function allocatePatientIdNo(
+  tx: Prisma.TransactionClient,
+  tenantId: string,
+): Promise<string> {
+  await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${`${tenantId}:patient_idno`}))`;
+  const rows = await tx.$queryRaw<Array<{ idNo: string }>>`
+    SELECT "idNo" FROM "Patient"
+    WHERE "tenantId" = ${tenantId} AND "idNo" ~ '^[A-Z]{3}[0-9]{4}$'
+    ORDER BY "idNo" DESC
+    LIMIT 1
+  `;
+  return nextPatientIdNo(rows[0]?.idNo ?? null);
+}
+
 function readPatientForm(formData: FormData) {
   const idPhoto = formData.get('idPhoto');
   return {
@@ -128,20 +171,23 @@ export async function createPatientAction(
 
     let created;
     try {
-      created = await prisma.patient.create({
-        data: {
-          tenantId,
-          fullName: values.fullName,
-          phoneE164: values.phone,
-          sex: values.sex,
-          birthDate,
-          preferredLanguage: language,
-          notesNonClinical: values.notesNonClinical,
-          idNo: values.idNo || null,
-          idPhotoUrl,
-          active: true,
-          createdBy: actor.id,
-        },
+      created = await prisma.$transaction(async (tx) => {
+        const idNo = values.idNo || (await allocatePatientIdNo(tx, tenantId));
+        return tx.patient.create({
+          data: {
+            tenantId,
+            fullName: values.fullName,
+            phoneE164: values.phone,
+            sex: values.sex,
+            birthDate,
+            preferredLanguage: language,
+            notesNonClinical: values.notesNonClinical,
+            idNo,
+            idPhotoUrl,
+            active: true,
+            createdBy: actor.id,
+          },
+        });
       });
     } catch (err) {
       if (isPrismaError(err, 'P2002')) {
@@ -192,18 +238,21 @@ export async function updatePatientAction(
     const language = values.preferredLanguage ?? before.preferredLanguage;
     const idPhotoUrl = values.idPhoto ? await storeIdPhoto(values.idPhoto) : before.idPhotoUrl;
 
-    const updated = await prisma.patient.update({
-      where: { id },
-      data: {
-        fullName: values.fullName,
-        phoneE164: values.phone,
-        sex: values.sex,
-        birthDate,
-        preferredLanguage: language,
-        notesNonClinical: values.notesNonClinical,
-        idNo: values.idNo || null,
-        idPhotoUrl,
-      },
+    const updated = await prisma.$transaction(async (tx) => {
+      const idNo = values.idNo || before.idNo || (await allocatePatientIdNo(tx, tenantId));
+      return tx.patient.update({
+        where: { id },
+        data: {
+          fullName: values.fullName,
+          phoneE164: values.phone,
+          sex: values.sex,
+          birthDate,
+          preferredLanguage: language,
+          notesNonClinical: values.notesNonClinical,
+          idNo,
+          idPhotoUrl,
+        },
+      });
     });
 
     if (values.idPhoto && before.idPhotoUrl && before.idPhotoUrl !== idPhotoUrl) {
