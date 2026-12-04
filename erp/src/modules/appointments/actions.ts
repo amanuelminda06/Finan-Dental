@@ -8,6 +8,7 @@ import { validate, ValidationError } from '@/lib/errors';
 import { clinicDateKey, combineDateAndTime, dateKeyAdd } from '@/lib/datetime';
 import { getSettingsMap, timezoneFrom } from '@/modules/settings';
 import { normalizePhone } from '@/lib/phone';
+import { allocatePatientIdNo } from '@/modules/patients/id-no';
 import { APPT_ROLES, FOLLOW_UP_ROLES } from './roles';
 import {
   appointmentFormSchema,
@@ -68,14 +69,18 @@ async function resolvePatient(
     if (!existing.active) return { error: 'patientInactive' };
     return { id: existing.id };
   }
-  const created = await prisma.patient.create({
-    data: {
-      tenantId,
-      fullName: name,
-      phoneE164: phone,
-      createdBy: actorId,
-    },
-    select: { id: true },
+  const created = await prisma.$transaction(async (tx) => {
+    const idNo = await allocatePatientIdNo(tx, tenantId);
+    return tx.patient.create({
+      data: {
+        tenantId,
+        fullName: name,
+        phoneE164: phone,
+        idNo,
+        createdBy: actorId,
+      },
+      select: { id: true },
+    });
   });
   return { id: created.id };
 }
