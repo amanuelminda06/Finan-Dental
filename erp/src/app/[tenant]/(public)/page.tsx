@@ -60,8 +60,8 @@ export default async function HomePage() {
   // the promise, headline and CTAs stay above the fold.
   const heroLogo =
     tenant.slug === 'zemadental'
-      ? { height: 288, heightClassName: 'h-24 w-24 sm:h-40 sm:w-40' }
-      : { height: 96, heightClassName: 'h-16 w-16 sm:h-24 sm:w-24' };
+      ? { height: 288, heightClassName: 'h-32 w-32 sm:h-40 sm:w-40' }
+      : { height: 96, heightClassName: 'h-20 w-20 sm:h-24 sm:w-24' };
   const phonePrimary = tenantBrand.phones[0] ?? null;
   const phonePrimaryHref = telLink(phonePrimary);
   const featured = services.slice(0, 6);
@@ -131,7 +131,7 @@ export default async function HomePage() {
                 label={tenantBrand.shortName}
               />
             </div>
-            <p className="mt-5 inline-flex rounded-full bg-accent-50 px-3 py-1 text-sm font-medium text-secondary ring-1 ring-secondary/20">
+            <p className="mt-5 inline-flex rounded-full bg-accent-50 px-3 py-1 text-xs font-medium leading-snug text-secondary ring-1 ring-secondary/20 sm:text-sm">
               {pick(locale, content.hero_promise)}
             </p>
             <h1 className="mt-5 text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl">

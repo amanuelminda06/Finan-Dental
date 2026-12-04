@@ -67,17 +67,19 @@ export default function PublicHeader({
           <Link href="/" className="flex min-w-0 items-center gap-3" aria-label={clinicName}>
             <SiteLogo
               height={64}
-              heightClassName="h-10 w-10 sm:h-14 sm:w-14"
+              heightClassName="h-12 w-12 shrink-0 sm:h-14 sm:w-14"
               priority
               src={logoUrl}
               alt={clinicName}
               label={clinicName}
             />
-            {showClinicName ? (
-              <span className="hidden truncate text-sm font-bold tracking-tight text-slate-900 sm:block">
-                {clinicName}
-              </span>
-            ) : null}
+            <span
+              className={`min-w-0 truncate text-sm font-bold tracking-tight text-slate-900 ${
+                showClinicName ? '' : 'sm:hidden'
+              }`}
+            >
+              {clinicName}
+            </span>
           </Link>
 
           <nav className="ml-4 hidden items-center gap-0.5 lg:flex" aria-label={t('menuLabel')}>
